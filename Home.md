@@ -75,4 +75,4 @@ Unit tests have been included in the project, and provided you don't change the 
 1. 5 Unit Tests - this tests the individual classes that make up the LogParser application to ensure that they are performing as expected
 2. 1 Integration Test - this runs two separate example log files and runs them according to how the LogParser program would run them, it also ensures that the output of the runs are as expected.
 
-#Last but not least, have fun changing it as you see fit and hopefully it serves someone well.
+# Last but not least, have fun changing it as you see fit and hopefully it serves someone well.
