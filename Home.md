@@ -75,4 +75,6 @@ Unit tests have been included in the project, and provided you don't change the 
 1. 5 Unit Tests - this tests the individual classes that make up the LogParser application to ensure that they are performing as expected
 2. 1 Integration Test - this runs two separate example log files and runs them according to how the LogParser program would run them, it also ensures that the output of the runs are as expected.
 
+NOTE: If the LogParser.UnitTest fails to build and complains about references, ensure that you build LogParser project first, following that you should be able to build the LogParser.UnitTest project, if it still complains about references you may need to remove the existing reference to LogParser under assemblies and readd that reference by right clicking on LogParser.UnitTest->Add->Project Reference and select the the LogParser.dll you built in the first step.
+
 # Last but not least, have fun changing it as you see fit and hopefully it serves someone well.
