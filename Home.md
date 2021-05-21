@@ -27,6 +27,7 @@ The purpose of the LogParser application is to read a log file line for line and
 * The number of unique IP addresses
 * The top 3 most visited URLs
 * The top 3 most active IP addresses
+
 This default behaviour can be updated through passing additional flags to the Console application as well as playing around with the App.config file.
 
 The App.config file contains additional parameters that the user is allowed to update and in doing so will alter the default behaviour of the application
