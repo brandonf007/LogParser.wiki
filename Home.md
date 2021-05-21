@@ -23,7 +23,13 @@ LogParser.exe -f filepath/filename.log -o /filePath/existingDirectory
 ```
 
 ## Detailed Guide
-The app.config file contains additional parameters that the user is allowed to update and in doing so will alter the default behaviour of the application
+The purpose of the LogParser application is to read a log file line for line and report back on the IP Addresses and URLs that it comes across per line, by the default behaviour will display the following to the console.
+* The number of unique IP addresses
+* The top 3 most visited URLs
+* The top 3 most active IP addresses
+This default behaviour can be updated through passing additional flags to the Console application as well as playing around with the App.config file.
+
+The App.config file contains additional parameters that the user is allowed to update and in doing so will alter the default behaviour of the application
 ```xml
 <!-- This allows you to change the output filename, this still relies on you passing the -o flag to the Console Application but allows you to change the name of the file created-->
 <add key="OutputFileName" value="Output.txt"/>
@@ -58,3 +64,14 @@ Usage:
 
 GLHF!
 ```
+The default regular expression passed as shown below, should it not suffice you can update it accordingly you will just need to ensure that the Regular Expression you are providing has only two Capturing Groups the first to capture IP Address, and the second to capture URL in a given line, the below is an example of this.
+```cmd
+LogParser.exe -f filepath/filename.log -r "(^(?:[0-9]{1,3}\.){3}[0-9]{1,3})(?:.+)(?:""{1}(?:GET|HEAD|POST|PUT|DELETE|CONNECT|OPTIONS|TRACE){1}\s{1}(.+)\s{1}(?:HTTP/1.1|HTTP/1.0|HTTP/2|HTTP/3){1}""{1})(?:.+$)"
+```
+
+## Unit Tests
+Unit tests have been included in the project, and provided you don't change the layout of the various files should be something that you can just right click on LogParser.UnitTest and click on the "Run Tests" selection and it should run all of them without an issue.
+1. 5 Unit Tests - this tests the individual classes that make up the LogParser application to ensure that they are performing as expected
+2. 1 Integration Test - this runs two separate example log files and runs them according to how the LogParser program would run them, it also ensures that the output of the runs are as expected.
+
+#Last but not least, have fun changing it as you see fit and hopefully it serves someone well.
