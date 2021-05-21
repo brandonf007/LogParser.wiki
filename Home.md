@@ -17,13 +17,13 @@ LogParser.exe -f filepath/filename.log -r "\.*(IPAddress)\.*(URL)\.*"
 ```
 The regular expression provided above is just an example and cannot be used to run the Console Application
 
-Default output of the Console Application is to the console, if you want to write a text file to an existing directory (defaults to Output.txt)
+Default output of the Console Application is to the console, if you want to write the result in a text file, you will be required to provide the -o flag with an existing directory (the filename defaults to Output.txt - this can be altered in the App.config file refer to the more detailed Guide below)
 ```cmd
 LogParser.exe -f filepath/filename.log -o /filePath/existingDirectory
 ```
 
 ## Detailed Guide
-The app.config file contains additional parameters that the user is allowed to set
+The app.config file contains additional parameters that the user is allowed to update and in doing so will alter the default behaviour of the application
 ```xml
 <!-- This allows you to change the output filename, this still relies on you passing the -o flag to the Console Application but allows you to change the name of the file created-->
 <add key="OutputFileName" value="Output.txt"/>
@@ -38,4 +38,23 @@ The app.config file contains additional parameters that the user is allowed to s
 <!-- SortByKeyAdditionally=true, List<KeyValuePair<string,int>> will be sorted first by int (number of occurrences) and then by string (IP / URL) will provide more consistent output when the number of occurrences are the same-->
 <!-- SortByKeyAdditionally=false, List<KeyValuePair<string,int>> will be sorted only by int (number of occurrences)-->
 <add key="SortByKeyAdditionally" value="false"/>
+```
+
+When a user runs the -h flag
+```cmd
+LogParser.exe -h
+```
+This will output the following instructions to the console
+```cmd
+Here is how you use the console application:
+Usage:
+        -h, --help[optional]... Use this flag to display the different command line arguments that can be passed to the application
+
+        -o, --output[optional]... Provide the filepath to the Directory you would like to have the output generated as Output.txt, if this is not provided application will only output to console
+
+        -r, --regularExpression[optional]... If Default Regular Expression pattern is not providing the correct output provide updated Regular Expression pattern by passing this flag followed by the pattern
+
+        -f, --filePath... Provide the filepath to the log file you require to analyse
+
+GLHF!
 ```
